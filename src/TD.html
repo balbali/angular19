@@ -1,0 +1,1361 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TD POO TypeScript & Angular 20 - Gestion de Bibliothèque</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-gradient::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .header-gradient h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .header-gradient p {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        .nav-tabs {
+            border-bottom: 3px solid #667eea;
+            padding: 0 2rem;
+            margin-top: 2rem;
+        }
+        .nav-tabs .nav-link {
+            color: #6c757d;
+            border: none;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .nav-tabs .nav-link:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+        .nav-tabs .nav-link.active {
+            color: #667eea;
+            background: white;
+            border-bottom: 3px solid #667eea;
+        }
+        .section-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .section-card .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .section-card .card-header i {
+            margin-right: 0.5rem;
+        }
+        .badge-custom {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .badge-duration {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .badge-level {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .badge-tech {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .objective-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+        .objective-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .code-block .keyword { color: #c678dd; }
+        .code-block .string { color: #98c379; }
+        .code-block .comment { color: #5c6370; font-style: italic; }
+        .code-block .function { color: #61afef; }
+        .table-custom {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .table-custom thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .table-custom tbody tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+        .alert-custom {
+            border: none;
+            border-radius: 10px;
+            border-left: 4px solid;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .alert-info-custom {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+            color: #1565c0;
+        }
+        .alert-warning-custom {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+            color: #e65100;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .extension-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        .extension-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .content-section {
+            padding: 2rem;
+        }
+        .stats-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .stats-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .stats-card p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .folder-structure {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header-gradient">
+                <h1><i class="bi bi-book-half"></i> TD POO TypeScript & Angular 20</h1>
+                <p>Gestion de Bibliothèque - Travail Dirigé Complet avec Corrigé</p>
+                <div class="mt-4">
+                    <span class="badge badge-custom badge-duration"><i class="bi bi-clock"></i> 8 heures</span>
+                    <span class="badge badge-custom badge-level ms-2"><i class="bi bi-mortarboard"></i> Licence L3</span>
+                    <span class="badge badge-custom badge-tech ms-2"><i class="bi bi-code-square"></i> TypeScript + Angular 20</span>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="objectifs-tab" data-bs-toggle="tab" data-bs-target="#objectifs" type="button">
+                        <i class="bi bi-bullseye"></i> Objectifs
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="cahier-tab" data-bs-toggle="tab" data-bs-target="#cahier" type="button">
+                        <i class="bi bi-list-check"></i> Cahier des Charges
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="exercices-tab" data-bs-toggle="tab" data-bs-target="#exercices" type="button">
+                        <i class="bi bi-pencil-square"></i> Exercices
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="corrige-tab" data-bs-toggle="tab" data-bs-target="#corrige" type="button">
+                        <i class="bi bi-check2-circle"></i> Corrigé
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="installation-tab" data-bs-toggle="tab" data-bs-target="#installation" type="button">
+                        <i class="bi bi-download"></i> Installation
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="mainTabsContent">
+                
+                <!-- Objectifs -->
+                <div class="tab-pane fade show active" id="objectifs" role="tabpanel">
+                    <div class="content-section">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="section-card">
+                                    <div class="card-header">
+                                        <i class="bi bi-box"></i> Concepts POO à Maîtriser
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-1-circle-fill text-primary"></i> Classes et Objets</strong>
+                                            <p class="mb-0 text-muted">Créer des classes pour modéliser des entités</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-2-circle-fill text-primary"></i> Héritage</strong>
+                                            <p class="mb-0 text-muted">Partager des propriétés communes entre classes</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-3-circle-fill text-primary"></i> Encapsulation</strong>
+                                            <p class="mb-0 text-muted">Utiliser private, protected, public</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-4-circle-fill text-primary"></i> Polymorphisme</strong>
+                                            <p class="mb-0 text-muted">Redéfinir des méthodes dans les classes filles</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-5-circle-fill text-primary"></i> Classes Abstraites</strong>
+                                            <p class="mb-0 text-muted">Définir des contrats pour les classes dérivées</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-6-circle-fill text-primary"></i> Interfaces</strong>
+                                            <p class="mb-0 text-muted">Définir des structures de données</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-7-circle-fill text-primary"></i> Getters et Setters</strong>
+                                            <p class="mb-0 text-muted">Contrôler l'accès aux propriétés</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="section-card">
+                                    <div class="card-header">
+                                        <i class="bi bi-lightning-charge"></i> Concepts Angular 20
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-broadcast text-success"></i> Signals</strong>
+                                            <p class="mb-0 text-muted">Gestion d'état réactive moderne</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-calculator text-success"></i> Computed Signals</strong>
+                                            <p class="mb-0 text-muted">Valeurs dérivées automatiquement</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-puzzle text-success"></i> Standalone Components</strong>
+                                            <p class="mb-0 text-muted">Architecture moderne sans modules</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-gear text-success"></i> Services</strong>
+                                            <p class="mb-0 text-muted">Logique métier séparée et réutilisable</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-diagram-3 text-success"></i> Injection de Dépendances</strong>
+                                            <p class="mb-0 text-muted">Partage de services entre composants</p>
+                                        </div>
+                                        <div class="objective-item">
+                                            <strong><i class="bi bi-file-code text-success"></i> Template Moderne</strong>
+                                            <p class="mb-0 text-muted">Utilisation de @for, @if, @else</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-info-circle"></i> Contexte du Projet
+                            </div>
+                            <div class="card-body">
+                                <p class="lead">Vous devez créer une application de <strong>gestion de bibliothèque</strong> permettant de :</p>
+                                <div class="row mt-4">
+                                    <div class="col-md-3">
+                                        <div class="feature-icon">
+                                            <i class="bi bi-journals"></i>
+                                        </div>
+                                        <h5>Gérer les Documents</h5>
+                                        <p class="text-muted">Livres, Magazines, DVDs avec leurs propriétés spécifiques</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="feature-icon">
+                                            <i class="bi bi-people"></i>
+                                        </div>
+                                        <h5>Gérer les Membres</h5>
+                                        <p class="text-muted">Étudiants et Professeurs avec règles différentes</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="feature-icon">
+                                            <i class="bi bi-arrow-left-right"></i>
+                                        </div>
+                                        <h5>Gérer les Emprunts</h5>
+                                        <p class="text-muted">Système complet d'emprunt/retour avec règles métier</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="feature-icon">
+                                            <i class="bi bi-currency-euro"></i>
+                                        </div>
+                                        <h5>Calculer Pénalités</h5>
+                                        <p class="text-muted">Calcul automatique des pénalités de retard</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cahier des Charges -->
+                <div class="tab-pane fade" id="cahier" role="tabpanel">
+                    <div class="content-section">
+                        <div class="section-card">
+                            <div class="card-header">
+                                <i class="bi bi-clipboard-check"></i> Fonctionnalités Requises
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary"><i class="bi bi-1-square-fill"></i> Gestion des Documents</h5>
+                                        <ul class="list-unstyled ms-4">
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Ajouter/Supprimer des documents</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Afficher la liste complète</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Filtrer par type et disponibilité</li>
+                                        </ul>
+
+                                        <h5 class="text-primary mt-4"><i class="bi bi-2-square-fill"></i> Gestion des Membres</h5>
+                                        <ul class="list-unstyled ms-4">
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Ajouter/Supprimer des membres</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Afficher la liste des membres</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Voir emprunts en cours par membre</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary"><i class="bi bi-3-square-fill"></i> Gestion des Emprunts</h5>
+                                        <ul class="list-unstyled ms-4">
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Emprunter un document</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Retourner un document</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Calculer les pénalités</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Afficher l'historique</li>
+                                        </ul>
+
+                                        <h5 class="text-primary mt-4"><i class="bi bi-4-square-fill"></i> Statistiques</h5>
+                                        <ul class="list-unstyled ms-4">
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Nombre total de documents</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Documents disponibles</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Emprunts en retard</li>
+                                            <li><i class="bi bi-check-circle-fill text-success"></i> Total des pénalités</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-exclamation-triangle"></i> Règles Métier Importantes
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info-custom">
+                                    <h5><i class="bi bi-person-badge"></i> Pour les Étudiants</h5>
+                                    <ul>
+                                        <li>Maximum <strong>3 documents</strong> empruntés simultanément</li>
+                                        <li>Durée d'emprunt : <strong>14 jours</strong></li>
+                                        <li>Pénalité de retard : <strong>0.50€ par jour</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="alert alert-warning-custom mt-3">
+                                    <h5><i class="bi bi-person-badge-fill"></i> Pour les Professeurs</h5>
+                                    <ul>
+                                        <li>Maximum <strong>5 documents</strong> empruntés simultanément</li>
+                                        <li>Durée d'emprunt : <strong>30 jours</strong></li>
+                                        <li>Pénalité de retard : <strong>1.00€ par jour</strong></li>
+                                    </ul>
+                                </div>
+                                <div class="alert alert-info-custom mt-3">
+                                    <h5><i class="bi bi-shield-check"></i> Règles Générales</h5>
+                                    <ul>
+                                        <li>Un document ne peut être emprunté que s'il est <strong>disponible</strong></li>
+                                        <li>Un membre ne peut pas dépasser sa <strong>limite d'emprunts</strong></li>
+                                        <li>Le calcul des pénalités est <strong>automatique</strong> lors du retour</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-folder-fill"></i> Architecture du Projet
+                            </div>
+                            <div class="card-body">
+                                <div class="folder-structure">
+src/app/
+├── models/
+│   ├── document.model.ts          <span class="text-muted">// Classe abstraite</span>
+│   ├── livre.model.ts             <span class="text-muted">// Hérite de Document</span>
+│   ├── magazine.model.ts          <span class="text-muted">// Hérite de Document</span>
+│   ├── dvd.model.ts               <span class="text-muted">// Hérite de Document</span>
+│   ├── membre.model.ts            <span class="text-muted">// Classe abstraite</span>
+│   ├── etudiant.model.ts          <span class="text-muted">// Hérite de Membre</span>
+│   ├── professeur.model.ts        <span class="text-muted">// Hérite de Membre</span>
+│   └── emprunt.model.ts           <span class="text-muted">// Gestion emprunts</span>
+├── services/
+│   └── bibliotheque.service.ts    <span class="text-muted">// Logique métier</span>
+└── app.component.ts               <span class="text-muted">// Interface utilisateur</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercices -->
+                <div class="tab-pane fade" id="exercices" role="tabpanel">
+                    <div class="content-section">
+                        <div class="section-card">
+                            <div class="card-header">
+                                <i class="bi bi-1-circle-fill"></i> Partie 1 : Modélisation POO (2 heures)
+                            </div>
+                            <div class="card-body">
+                                <h5><span class="step-number">1.1</span> Classe abstraite Document</h5>
+                                <p>Créez une classe abstraite <code>Document</code> avec :</p>
+                                <ul>
+                                    <li>Propriétés : <code>id</code>, <code>titre</code>, <code>auteur</code>, <code>dateAcquisition</code>, <code>disponible</code></li>
+                                    <li>Méthode abstraite : <code>getType(): string</code></li>
+                                    <li>Méthodes : <code>emprunter()</code> et <code>retourner()</code></li>
+                                    <li>Getter pour <code>disponible</code></li>
+                                </ul>
+
+                                <h5 class="mt-4"><span class="step-number">1.2</span> Classes dérivées de Document</h5>
+                                <p>Créez trois classes qui héritent de <code>Document</code> :</p>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="objective-item">
+                                            <strong>Livre</strong>
+                                            <ul class="text-muted small mb-0">
+                                                <li>ISBN</li>
+                                                <li>Nombre de pages</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="objective-item">
+                                            <strong>Magazine</strong>
+                                            <ul class="text-muted small mb-0">
+                                                <li>Numéro</li>
+                                                <li>Mois de parution</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="objective-item">
+                                            <strong>DVD</strong>
+                                            <ul class="text-muted small mb-0">
+                                                <li>Réalisateur</li>
+                                                <li>Durée (minutes)</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5 class="mt-4"><span class="step-number">1.3</span> Classe abstraite Membre</h5>
+                                <p>Créez une classe abstraite <code>Membre</code> avec :</p>
+                                <ul>
+                                    <li>Propriétés : <code>id</code>, <code>nom</code>, <code>email</code>, <code>dateInscription</code></li>
+                                    <li>Méthodes abstraites : <code>getLimiteEmprunts()</code>, <code>getDureeEmprunt()</code>, <code>getTauxPenalite()</code></li>
+                                </ul>
+
+                                <h5 class="mt-4"><span class="step-number">1.4</span> Classes Étudiant et Professeur</h5>
+                                <p>Implémentez les règles spécifiques pour chaque type de membre :</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="alert alert-info-custom">
+                                            <strong><i class="bi bi-person"></i> Étudiant</strong>
+                                            <ul class="mb-0 mt-2">
+                                                <li>Propriété : <code>numeroEtudiant</code></li>
+                                                <li>3 emprunts max, 14 jours, 0.50€/jour</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="alert alert-warning-custom">
+                                            <strong><i class="bi bi-person-fill"></i> Professeur</strong>
+                                            <ul class="mb-0 mt-2">
+                                                <li>Propriété : <code>departement</code></li>
+                                                <li>5 emprunts max, 30 jours, 1.00€/jour</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5 class="mt-4"><span class="step-number">1.5</span> Classe Emprunt</h5>
+                                <p>Créez une classe pour gérer les emprunts avec :</p>
+                                <ul>
+                                    <li>Propriétés : <code>id</code>, <code>document</code>, <code>membre</code>, <code>dateEmprunt</code>, <code>dateRetour</code></li>
+                                    <li>Getters : <code>dateRetourPrevue</code>, <code>estEnRetard</code>, <code>joursRetard</code>, <code>penalite</code></li>
+                                    <li>Méthode : <code>retourner()</code></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-2-circle-fill"></i> Partie 2 : Service Angular (2 heures)
+                            </div>
+                            <div class="card-body">
+                                <h5><span class="step-number">2.1</span> BibliothequeService avec Signals</h5>
+                                <p>Créez un service avec des Signals pour :</p>
+                                <ul>
+                                    <li>Liste des documents : <code>documents = signal&lt;Document[]&gt;([])</code></li>
+                                    <li>Liste des membres : <code>membres = signal&lt;Membre[]&gt;([])</code></li>
+                                    <li>Liste des emprunts : <code>emprunts = signal&lt;Emprunt[]&gt;([])</code></li>
+                                </ul>
+
+                                <h5 class="mt-4"><span class="step-number">2.2</span> Computed Signals</h5>
+                                <p>Créez des computed signals pour :</p>
+                                <ul>
+                                    <li><code>documentsDisponibles</code> - Documents disponibles</li>
+                                    <li><code>empruntsActifs</code> - Emprunts non retournés</li>
+                                    <li><code>empruntsEnRetard</code> - Emprunts en retard</li>
+                                    <li><code>totalPenalites</code> - Somme des pénalités</li>
+                                </ul>
+
+                                <h5 class="mt-4"><span class="step-number">2.3</span> Méthodes du Service</h5>
+                                <p>Implémentez les méthodes suivantes :</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="objective-item">
+                                            <strong>Documents</strong>
+                                            <ul class="small text-muted mb-0">
+                                                <li><code>ajouterDocument()</code></li>
+                                                <li><code>supprimerDocument()</code></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="objective-item">
+                                            <strong>Membres</strong>
+                                            <ul class="small text-muted mb-0">
+                                                <li><code>ajouterMembre()</code></li>
+                                                <li><code>supprimerMembre()</code></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="objective-item">
+                                            <strong>Emprunts</strong>
+                                            <ul class="small text-muted mb-0">
+                                                <li><code>emprunterDocument()</code></li>
+                                                <li><code>retournerDocument()</code></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="objective-item">
+                                            <strong>Utilitaires</strong>
+                                            <ul class="small text-muted mb-0">
+                                                <li><code>calculerPenalite()</code></li>
+                                                <li><code>getEmpruntsParMembre()</code></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-3-circle-fill"></i> Partie 3 : Interface Angular (4 heures)
+                            </div>
+                            <div class="card-body">
+                                <h5><span class="step-number">3.1</span> Composant Principal</h5>
+                                <p>Créez une interface avec onglets (Documents, Membres, Emprunts) et un dashboard statistiques</p>
+
+                                <h5 class="mt-4"><span class="step-number">3.2</span> Gestion des Documents</h5>
+                                <ul>
+                                    <li>Formulaire d'ajout avec sélection du type</li>
+                                    <li>Liste avec badges de statut (Disponible/Emprunté)</li>
+                                    <li>Bouton de suppression</li>
+                                </ul>
+
+                                <h5 class="mt-4"><span class="step-number">3.3</span> Gestion des Membres</h5>
+                                <ul>
+                                    <li>Formulaire d'ajout (Étudiant/Professeur)</li>
+                                    <li>Liste avec compteur d'emprunts actifs</li>
+                                    <li>Affichage des limites</li>
+                                </ul>
+
+                                <h5 class="mt-4"><span class="step-number">3.4</span> Gestion des Emprunts</h5>
+                                <ul>
+                                    <li>Interface d'emprunt avec sélection document/membre</li>
+                                    <li>Tableau des emprunts actifs avec indicateur de retard</li>
+                                    <li>Calcul et affichage des pénalités</li>
+                                    <li>Bouton de retour avec confirmation du montant</li>
+                                    <li>Historique des retours</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-star-fill"></i> Critères d'Évaluation
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-custom">
+                                    <thead>
+                                        <tr>
+                                            <th>Critère</th>
+                                            <th>Points</th>
+                                            <th>Détails</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Modélisation POO</strong></td>
+                                            <td><span class="badge bg-primary">30 pts</span></td>
+                                            <td>Classes abstraites, héritage, encapsulation</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Utilisation des Signals</strong></td>
+                                            <td><span class="badge bg-primary">20 pts</span></td>
+                                            <td>Signals, computed, réactivité</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Interface fonctionnelle</strong></td>
+                                            <td><span class="badge bg-primary">25 pts</span></td>
+                                            <td>Composants, templates, binding</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Règles métier</strong></td>
+                                            <td><span class="badge bg-primary">15 pts</span></td>
+                                            <td>Limites, durées, pénalités</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Code propre</strong></td>
+                                            <td><span class="badge bg-primary">10 pts</span></td>
+                                            <td>Lisibilité, commentaires, structure</td>
+                                        </tr>
+                                        <tr class="table-success">
+                                            <td><strong>TOTAL</strong></td>
+                                            <td><span class="badge bg-success">100 pts</span></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corrigé -->
+                <div class="tab-pane fade" id="corrige" role="tabpanel">
+                    <div class="content-section">
+                        <div class="alert alert-warning-custom">
+                            <h5><i class="bi bi-exclamation-triangle"></i> Avertissement</h5>
+                            <p class="mb-0">Ce corrigé est fourni à titre pédagogique. Essayez de réaliser l'exercice par vous-même avant de consulter les solutions.</p>
+                        </div>
+
+                        <div class="section-card">
+                            <div class="card-header">
+                                <i class="bi bi-file-code"></i> 1. models/document.model.ts
+                            </div>
+                            <div class="card-body">
+<pre><code><span class="keyword">export abstract class</span> <span class="function">Document</span> {
+  <span class="keyword">private</span> _disponible: <span class="keyword">boolean</span> = <span class="keyword">true</span>;
+
+  <span class="keyword">constructor</span>(
+    <span class="keyword">public</span> id: <span class="keyword">string</span>,
+    <span class="keyword">public</span> titre: <span class="keyword">string</span>,
+    <span class="keyword">public</span> auteur: <span class="keyword">string</span>,
+    <span class="keyword">public</span> dateAcquisition: <span class="keyword">Date</span>
+  ) {}
+
+  <span class="keyword">abstract</span> <span class="function">getType</span>(): <span class="keyword">string</span>;
+
+  <span class="keyword">get</span> <span class="function">disponible</span>(): <span class="keyword">boolean</span> {
+    <span class="keyword">return</span> <span class="keyword">this</span>._disponible;
+  }
+
+  <span class="function">emprunter</span>(): <span class="keyword">boolean</span> {
+    <span class="keyword">if</span> (<span class="keyword">this</span>._disponible) {
+      <span class="keyword">this</span>._disponible = <span class="keyword">false</span>;
+      <span class="keyword">return true</span>;
+    }
+    <span class="keyword">return false</span>;
+  }
+
+  <span class="function">retourner</span>(): <span class="keyword">void</span> {
+    <span class="keyword">this</span>._disponible = <span class="keyword">true</span>;
+  }
+
+  <span class="function">getInfos</span>(): <span class="keyword">string</span> {
+    <span class="keyword">return</span> <span class="string">`${this.titre} par ${this.auteur} (${this.getType()})`</span>;
+  }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-file-code"></i> 2. models/livre.model.ts
+                            </div>
+                            <div class="card-body">
+<pre><code><span class="keyword">import</span> { Document } <span class="keyword">from</span> <span class="string">'./document.model'</span>;
+
+<span class="keyword">export class</span> <span class="function">Livre</span> <span class="keyword">extends</span> Document {
+  <span class="keyword">constructor</span>(
+    id: <span class="keyword">string</span>,
+    titre: <span class="keyword">string</span>,
+    auteur: <span class="keyword">string</span>,
+    dateAcquisition: <span class="keyword">Date</span>,
+    <span class="keyword">public</span> isbn: <span class="keyword">string</span>,
+    <span class="keyword">public</span> nombrePages: <span class="keyword">number</span>
+  ) {
+    <span class="keyword">super</span>(id, titre, auteur, dateAcquisition);
+  }
+
+  <span class="function">getType</span>(): <span class="keyword">string</span> {
+    <span class="keyword">return</span> <span class="string">'Livre'</span>;
+  }
+
+  <span class="keyword">override</span> <span class="function">getInfos</span>(): <span class="keyword">string</span> {
+    <span class="keyword">return</span> <span class="string">`${super.getInfos()} - ISBN: ${this.isbn}, ${this.nombrePages} pages`</span>;
+  }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-file-code"></i> 3. models/magazine.model.ts & dvd.model.ts
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Magazine :</strong></p>
+<pre><code><span class="keyword">export class</span> <span class="function">Magazine</span> <span class="keyword">extends</span> Document {
+  <span class="keyword">constructor</span>(
+    id: <span class="keyword">string</span>, titre: <span class="keyword">string</span>, auteur: <span class="keyword">string</span>, dateAcquisition: <span class="keyword">Date</span>,
+    <span class="keyword">public</span> numero: <span class="keyword">number</span>,
+    <span class="keyword">public</span> moisParution: <span class="keyword">string</span>
+  ) {
+    <span class="keyword">super</span>(id, titre, auteur, dateAcquisition);
+  }
+
+  <span class="function">getType</span>(): <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">'Magazine'</span>; }
+}</code></pre>
+
+                                <p class="mt-3"><strong>DVD :</strong></p>
+<pre><code><span class="keyword">export class</span> <span class="function">DVD</span> <span class="keyword">extends</span> Document {
+  <span class="keyword">constructor</span>(
+    id: <span class="keyword">string</span>, titre: <span class="keyword">string</span>, realisateur: <span class="keyword">string</span>, dateAcquisition: <span class="keyword">Date</span>,
+    <span class="keyword">public</span> dureeMinutes: <span class="keyword">number</span>
+  ) {
+    <span class="keyword">super</span>(id, titre, realisateur, dateAcquisition);
+  }
+
+  <span class="function">getType</span>(): <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">'DVD'</span>; }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-file-code"></i> 4. models/membre.model.ts
+                            </div>
+                            <div class="card-body">
+<pre><code><span class="keyword">export abstract class</span> <span class="function">Membre</span> {
+  <span class="keyword">constructor</span>(
+    <span class="keyword">public</span> id: <span class="keyword">string</span>,
+    <span class="keyword">public</span> nom: <span class="keyword">string</span>,
+    <span class="keyword">public</span> email: <span class="keyword">string</span>,
+    <span class="keyword">public</span> dateInscription: <span class="keyword">Date</span>
+  ) {}
+
+  <span class="keyword">abstract</span> <span class="function">getLimiteEmprunts</span>(): <span class="keyword">number</span>;
+  <span class="keyword">abstract</span> <span class="function">getDureeEmprunt</span>(): <span class="keyword">number</span>;
+  <span class="keyword">abstract</span> <span class="function">getTauxPenalite</span>(): <span class="keyword">number</span>;
+  <span class="keyword">abstract</span> <span class="function">getType</span>(): <span class="keyword">string</span>;
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-file-code"></i> 5. models/etudiant.model.ts & professeur.model.ts
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Étudiant :</strong></p>
+<pre><code><span class="keyword">export class</span> <span class="function">Etudiant</span> <span class="keyword">extends</span> Membre {
+  <span class="keyword">constructor</span>(
+    id: <span class="keyword">string</span>, nom: <span class="keyword">string</span>, email: <span class="keyword">string</span>, dateInscription: <span class="keyword">Date</span>,
+    <span class="keyword">public</span> numeroEtudiant: <span class="keyword">string</span>
+  ) {
+    <span class="keyword">super</span>(id, nom, email, dateInscription);
+  }
+
+  <span class="function">getLimiteEmprunts</span>(): <span class="keyword">number</span> { <span class="keyword">return</span> 3; }
+  <span class="function">getDureeEmprunt</span>(): <span class="keyword">number</span> { <span class="keyword">return</span> 14; }
+  <span class="function">getTauxPenalite</span>(): <span class="keyword">number</span> { <span class="keyword">return</span> 0.5; }
+  <span class="function">getType</span>(): <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">'Étudiant'</span>; }
+}</code></pre>
+
+                                <p class="mt-3"><strong>Professeur :</strong></p>
+<pre><code><span class="keyword">export class</span> <span class="function">Professeur</span> <span class="keyword">extends</span> Membre {
+  <span class="keyword">constructor</span>(
+    id: <span class="keyword">string</span>, nom: <span class="keyword">string</span>, email: <span class="keyword">string</span>, dateInscription: <span class="keyword">Date</span>,
+    <span class="keyword">public</span> departement: <span class="keyword">string</span>
+  ) {
+    <span class="keyword">super</span>(id, nom, email, dateInscription);
+  }
+
+  <span class="function">getLimiteEmprunts</span>(): <span class="keyword">number</span> { <span class="keyword">return</span> 5; }
+  <span class="function">getDureeEmprunt</span>(): <span class="keyword">number</span> { <span class="keyword">return</span> 30; }
+  <span class="function">getTauxPenalite</span>(): <span class="keyword">number</span> { <span class="keyword">return</span> 1.0; }
+  <span class="function">getType</span>(): <span class="keyword">string</span> { <span class="keyword">return</span> <span class="string">'Professeur'</span>; }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-file-code"></i> 6. models/emprunt.model.ts
+                            </div>
+                            <div class="card-body">
+<pre><code><span class="keyword">export class</span> <span class="function">Emprunt</span> {
+  <span class="keyword">private</span> _dateRetour?: Date;
+
+  <span class="keyword">constructor</span>(
+    <span class="keyword">public</span> id: <span class="keyword">string</span>,
+    <span class="keyword">public</span> document: Document,
+    <span class="keyword">public</span> membre: Membre,
+    <span class="keyword">public</span> dateEmprunt: Date
+  ) {}
+
+  <span class="keyword">get</span> <span class="function">dateRetourPrevue</span>(): Date {
+    <span class="keyword">const</span> date = <span class="keyword">new</span> Date(<span class="keyword">this</span>.dateEmprunt);
+    date.setDate(date.getDate() + <span class="keyword">this</span>.membre.getDureeEmprunt());
+    <span class="keyword">return</span> date;
+  }
+
+  <span class="keyword">get</span> <span class="function">estEnRetard</span>(): <span class="keyword">boolean</span> {
+    <span class="keyword">const</span> dateRef = <span class="keyword">this</span>._dateRetour || <span class="keyword">new</span> Date();
+    <span class="keyword">return</span> dateRef > <span class="keyword">this</span>.dateRetourPrevue;
+  }
+
+  <span class="keyword">get</span> <span class="function">joursRetard</span>(): <span class="keyword">number</span> {
+    <span class="keyword">if</span> (!<span class="keyword">this</span>.estEnRetard) <span class="keyword">return</span> 0;
+    <span class="keyword">const</span> dateRef = <span class="keyword">this</span>._dateRetour || <span class="keyword">new</span> Date();
+    <span class="keyword">const</span> diff = dateRef.getTime() - <span class="keyword">this</span>.dateRetourPrevue.getTime();
+    <span class="keyword">return</span> Math.ceil(diff / (1000 * 60 * 60 * 24));
+  }
+
+  <span class="keyword">get</span> <span class="function">penalite</span>(): <span class="keyword">number</span> {
+    <span class="keyword">return</span> <span class="keyword">this</span>.joursRetard * <span class="keyword">this</span>.membre.getTauxPenalite();
+  }
+
+  <span class="function">retourner</span>(): <span class="keyword">void</span> {
+    <span class="keyword">this</span>._dateRetour = <span class="keyword">new</span> Date();
+    <span class="keyword">this</span>.document.retourner();
+  }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info-custom mt-4">
+                            <h5><i class="bi bi-info-circle"></i> Télécharger le code complet</h5>
+                            <p>Le code complet du service BibliothequeService et du composant AppComponent est disponible dans le document Markdown original. Ces fichiers sont trop longs pour être affichés ici, mais vous pouvez les retrouver dans les sections précédentes du TD.</p>
+                            <p class="mb-0"><strong>Points clés à retenir :</strong></p>
+                            <ul>
+                                <li>Utiliser <code>signal()</code> pour les états réactifs</li>
+                                <li>Utiliser <code>computed()</code> pour les valeurs dérivées</li>
+                                <li>Injecter le service avec <code>@Injectable({ providedIn: 'root' })</code></li>
+                                <li>Utiliser <code>@for</code> et <code>@if</code> dans les templates Angular 20</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Installation -->
+                <div class="tab-pane fade" id="installation" role="tabpanel">
+                    <div class="content-section">
+                        <div class="section-card">
+                            <div class="card-header">
+                                <i class="bi bi-download"></i> Installation et Configuration
+                            </div>
+                            <div class="card-body">
+                                <h5><span class="step-number">1</span> Créer le projet Angular</h5>
+<pre><code><span class="comment"># Installer Angular CLI globalement</span>
+npm install -g @angular/cli
+
+<span class="comment"># Créer le projet</span>
+ng new bibliotheque-app --standalone --routing=false
+
+<span class="comment"># Naviguer dans le dossier</span>
+cd bibliotheque-app</code></pre>
+
+                                <h5 class="mt-4"><span class="step-number">2</span> Installer Bootstrap</h5>
+<pre><code><span class="comment"># Installer Bootstrap et ses icônes</span>
+npm install bootstrap bootstrap-icons</code></pre>
+
+                                <h5 class="mt-4"><span class="step-number">3</span> Configurer angular.json</h5>
+                                <p>Modifiez le fichier <code>angular.json</code> pour inclure Bootstrap :</p>
+<pre><code><span class="string">"styles"</span>: [
+  <span class="string">"node_modules/bootstrap/dist/css/bootstrap.min.css"</span>,
+  <span class="string">"node_modules/bootstrap-icons/font/bootstrap-icons.css"</span>,
+  <span class="string">"src/styles.css"</span>
+],
+<span class="string">"scripts"</span>: [
+  <span class="string">"node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"</span>
+]</code></pre>
+
+                                <h5 class="mt-4"><span class="step-number">4</span> Structure des dossiers</h5>
+                                <p>Créez la structure suivante dans <code>src/app/</code> :</p>
+                                <div class="folder-structure">
+src/app/
+├── models/
+│   ├── document.model.ts
+│   ├── livre.model.ts
+│   ├── magazine.model.ts
+│   ├── dvd.model.ts
+│   ├── membre.model.ts
+│   ├── etudiant.model.ts
+│   ├── professeur.model.ts
+│   └── emprunt.model.ts
+├── services/
+│   └── bibliotheque.service.ts
+└── app.component.ts
+                                </div>
+
+                                <h5 class="mt-4"><span class="step-number">5</span> Lancer l'application</h5>
+<pre><code><span class="comment"># Démarrer le serveur de développement</span>
+ng serve
+
+<span class="comment"># Ouvrir dans le navigateur</span>
+<span class="comment"># http://localhost:4200</span></code></pre>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-rocket-takeoff"></i> Extensions Possibles
+                            </div>
+                            <div class="card-body">
+                                <p class="lead">Pour aller plus loin et améliorer l'application :</p>
+                                <div class="row mt-4">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-database"></i>
+                                            </div>
+                                            <h5>Persistance des données</h5>
+                                            <p class="text-muted">Sauvegarder les données dans LocalStorage ou une base de données</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-search"></i>
+                                            </div>
+                                            <h5>Recherche avancée</h5>
+                                            <p class="text-muted">Ajouter des filtres et une barre de recherche pour les documents</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-graph-up"></i>
+                                            </div>
+                                            <h5>Statistiques visuelles</h5>
+                                            <p class="text-muted">Créer des graphiques avec Chart.js ou Recharts</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-calendar-event"></i>
+                                            </div>
+                                            <h5>Système de réservation</h5>
+                                            <p class="text-muted">Permettre de réserver des documents indisponibles</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-shield-lock"></i>
+                                            </div>
+                                            <h5>Authentification</h5>
+                                            <p class="text-muted">Ajouter un système de login/logout pour les membres</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-bell"></i>
+                                            </div>
+                                            <h5>Notifications</h5>
+                                            <p class="text-muted">Alertes pour les retours proches et retards</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-file-pdf"></i>
+                                            </div>
+                                            <h5>Export PDF</h5>
+                                            <p class="text-muted">Générer des rapports d'emprunts en PDF</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-envelope"></i>
+                                            </div>
+                                            <h5>Envoi d'emails</h5>
+                                            <p class="text-muted">Rappels automatiques par email</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="extension-card">
+                                            <div class="feature-icon">
+                                                <i class="bi bi-phone"></i>
+                                            </div>
+                                            <h5>Version mobile</h5>
+                                            <p class="text-muted">Interface responsive optimisée mobile</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-book"></i> Ressources Utiles
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5><i class="bi bi-link-45deg text-primary"></i> Documentation Officielle</h5>
+                                        <ul class="list-unstyled ms-3">
+                                            <li class="mb-2">
+                                                <a href="https://www.typescriptlang.org/docs/" target="_blank" class="text-decoration-none">
+                                                    <i class="bi bi-arrow-right-circle"></i> TypeScript Documentation
+                                                </a>
+                                            </li>
+                                            <li class="mb-2">
+                                                <a href="https://angular.dev" target="_blank" class="text-decoration-none">
+                                                    <i class="bi bi-arrow-right-circle"></i> Angular Documentation
+                                                </a>
+                                            </li>
+                                            <li class="mb-2">
+                                                <a href="https://angular.dev/guide/signals" target="_blank" class="text-decoration-none">
+                                                    <i class="bi bi-arrow-right-circle"></i> Angular Signals Guide
+                                                </a>
+                                            </li>
+                                            <li class="mb-2">
+                                                <a href="https://getbootstrap.com/docs/5.3/" target="_blank" class="text-decoration-none">
+                                                    <i class="bi bi-arrow-right-circle"></i> Bootstrap 5 Documentation
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="bi bi-youtube text-danger"></i> Tutoriels Vidéo</h5>
+                                        <ul class="list-unstyled ms-3">
+                                            <li class="mb-2">
+                                                <i class="bi bi-play-circle"></i> POO en TypeScript (bases)
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-play-circle"></i> Angular Signals expliqués
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-play-circle"></i> Standalone Components
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-play-circle"></i> Services et Injection
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-info-custom mt-4">
+                                    <h5><i class="bi bi-lightbulb"></i> Conseils pour réussir</h5>
+                                    <ul class="mb-0">
+                                        <li>Commencez par bien comprendre les concepts POO avant de coder</li>
+                                        <li>Testez chaque classe individuellement dans la console</li>
+                                        <li>Utilisez les outils de développement Angular (Angular DevTools)</li>
+                                        <li>Commentez votre code pour mieux comprendre votre logique</li>
+                                        <li>N'hésitez pas à consulter la documentation officielle</li>
+                                        <li>Faites des commits réguliers si vous utilisez Git</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-card mt-4">
+                            <div class="card-header">
+                                <i class="bi bi-bug"></i> Dépannage Courant
+                            </div>
+                            <div class="card-body">
+                                <div class="accordion" id="troubleshootingAccordion">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                                <i class="bi bi-exclamation-triangle text-warning me-2"></i> 
+                                                Erreur : Cannot find module 'bootstrap'
+                                            </button>
+                                        </h2>
+                                        <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                            <div class="accordion-body">
+                                                <strong>Solution :</strong> Vérifiez que Bootstrap est bien installé :
+                                                <pre class="mt-2"><code>npm install bootstrap bootstrap-icons</code></pre>
+                                                Puis redémarrez le serveur : <code>ng serve</code>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                                <i class="bi bi-exclamation-triangle text-warning me-2"></i> 
+                                                Les Signals ne sont pas reconnus
+                                            </button>
+                                        </h2>
+                                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                            <div class="accordion-body">
+                                                <strong>Solution :</strong> Assurez-vous d'utiliser Angular 16+ et d'importer correctement :
+                                                <pre class="mt-2"><code><span class="keyword">import</span> { signal, computed } <span class="keyword">from</span> <span class="string">'@angular/core'</span>;</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                                <i class="bi bi-exclamation-triangle text-warning me-2"></i> 
+                                                @for et @if ne fonctionnent pas
+                                            </button>
+                                        </h2>
+                                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                            <div class="accordion-body">
+                                                <strong>Solution :</strong> La syntaxe @for et @if est disponible depuis Angular 17+. 
+                                                Si vous utilisez une version antérieure, utilisez :
+                                                <pre class="mt-2"><code><span class="comment"><!-- *ngFor et *ngIf pour Angular &lt; 17 --></span>
+&lt;div *ngFor="let item of items"&gt;...&lt;/div&gt;
+&lt;div *ngIf="condition"&gt;...&lt;/div&gt;</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                                <i class="bi bi-exclamation-triangle text-warning me-2"></i> 
+                                                Les classes abstraites ne fonctionnent pas
+                                            </button>
+                                        </h2>
+                                        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                            <div class="accordion-body">
+                                                <strong>Solution :</strong> Vérifiez que vous avez bien le mot-clé <code>abstract</code> :
+                                                <pre class="mt-2"><code><span class="keyword">export abstract class</span> Document {
+  <span class="keyword">abstract</span> getType(): string;
+}</code></pre>
+                                                Et que vous n'essayez pas d'instancier directement la classe abstraite.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="content-section" style="background: #f8f9fa; border-top: 3px solid #667eea;">
+                <div class="text-center">
+                    <h4 class="mb-3"><i class="bi bi-trophy-fill text-warning"></i> Bon courage !</h4>
+                    <p class="text-muted mb-4">
+                        Ce TD a été conçu pour vous faire pratiquer les concepts essentiels de la POO et d'Angular 20.<br>
+                        Prenez votre temps, testez votre code régulièrement, et n'hésitez pas à expérimenter !
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <span class="badge bg-primary p-3">
+                            <i class="bi bi-clock"></i> Durée : 8h
+                        </span>
+                        <span class="badge bg-success p-3">
+                            <i class="bi bi-star-fill"></i> 100 points
+                        </span>
+                        <span class="badge bg-info p-3">
+                            <i class="bi bi-mortarboard"></i> Niveau L3
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-gradient" onclick="window.print()">
+                            <i class="bi bi-printer"></i> Imprimer ce TD
+                        </button>
+                        <button class="btn btn-outline-primary ms-2" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                            <i class="bi bi-arrow-up"></i> Retour en haut
+                        </button>
+                    </div>
+                    <hr class="my-4">
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-info-circle"></i> 
+                        Document créé pour l'enseignement de la POO en TypeScript et Angular 20
+                        <br>
+                        © 2024 - Tous droits réservés
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animation au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.section-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '0';
+                        entry.target.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            entry.target.style.transition = 'all 0.5s ease';
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => observer.observe(card));
+        });
+
+        // Smooth scroll pour les liens d'ancrage
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

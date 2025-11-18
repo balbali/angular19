@@ -1,0 +1,246 @@
+<div class="row text-center">
+    <div class="col-12 m-3">
+        <h1>Exemple of *ngSWITCH vs switch</h1>
+        <p>*ngSwitch is a structural directive that conditionally includes one of several templates based on the value of an expression.</p>
+        <p>switch is a built-in Angular function that can be used to conditionally render a template based on the value of an expression.</p>
+     <div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50">
+
+    
+    <!-- version 1 avec if else if -->
+        
+    <!-- <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
+        <div class="card-body">
+            <label for="gradeInput" class="form-label fw-bold">Enter your grade (0-100):</label>
+            <div class="input-group input-group-sm mb-3">
+                <input 
+                    type="number" 
+                    id="gradeInput" 
+                    [(ngModel)]="grade" 
+                    class="form-control form-control-sm text-center" 
+                    placeholder="0-100"
+                    min="0" 
+                    max="100"
+                    style="max-width: 120px; margin: 0 auto;">
+                <span class="input-group-text">/100</span>
+            </div>
+            
+            <div class="mt-4 text-center">
+                @if (grade >= 90) {
+                    <div class="alert alert-success py-2">
+                        <i class="bi bi-trophy-fill me-2"></i>Excellent
+                    </div>
+                } @else if (grade >= 80) {
+                    <div class="alert alert-info py-2">
+                        <i class="bi bi-star-fill me-2"></i>Very Good
+                    </div>
+                } @else if (grade >= 70) {
+                    <div class="alert alert-primary py-2">
+                        <i class="bi bi-check-circle-fill me-2"></i>Good
+                    </div>
+                } @else if (grade >= 50) {
+                    <div class="alert alert-warning py-2">
+                        <i class="bi bi-emoji-smile me-2"></i>Pass
+                    </div>
+                } @else if (grade !== null && grade !== undefined) {
+                    <div class="alert alert-danger py-2">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Fail
+                    </div>
+                } @else {
+                    <div class="alert alert-light py-2 text-muted">
+                        Enter a grade to see your result
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div> --> 
+<!-- version 2 avec ngSwitch case default -->
+<!-- <div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
+        <div class="card-body">
+            <label for="gradeInput" class="form-label fw-bold">Enter your grade (0-100):</label>
+            <div class="input-group input-group-sm mb-3">
+                <input 
+                    type="number" 
+                    id="gradeInput" 
+                    [(ngModel)]="grade" 
+                    class="form-control form-control-sm text-center" 
+                    placeholder="0-100"
+                    min="0" 
+                    max="100"
+                    style="max-width: 120px; margin: 0 auto;">
+                <span class="input-group-text">/100</span>
+            </div>
+            
+            <div class="mt-4 text-center" [ngSwitch]="getGradeCategory()">
+                <div *ngSwitchCase="'excellent'" class="alert alert-success py-2">
+                    <i class="bi bi-trophy-fill me-2"></i>Excellent
+                </div>
+                
+                <div *ngSwitchCase="'very-good'" class="alert alert-info py-2">
+                    <i class="bi bi-star-fill me-2"></i>Very Good
+                </div>
+                
+                <div *ngSwitchCase="'good'" class="alert alert-primary py-2">
+                    <i class="bi bi-check-circle-fill me-2"></i>Good
+                </div>
+                
+                <div *ngSwitchCase="'pass'" class="alert alert-warning py-2">
+                    <i class="bi bi-emoji-smile me-2"></i>Pass
+                </div>
+                
+                <div *ngSwitchCase="'fail'" class="alert alert-danger py-2">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Fail
+                </div>
+                
+                <div *ngSwitchDefault class="alert alert-light py-2 text-muted">
+                    Enter a grade to see your result
+                </div>
+            </div>
+        </div>
+    </div>
+</div> --> 
+<!-- version 3 avec switch case default -->
+       <div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
+        <div class="card-body">
+            <label for="gradeInput" class="form-label fw-bold">Enter your grade (0-100):</label>
+            <div class="input-group input-group-sm mb-3">
+                <input 
+                    type="number" 
+                    id="gradeInput" 
+                    [(ngModel)]="grade" 
+                    class="form-control form-control-sm text-center" 
+                    placeholder="0-100"
+                    min="0" 
+                    max="100"
+                    style="max-width: 120px; margin: 0 auto;">
+                <span class="input-group-text">/100</span>
+            </div>
+            
+            <div class="mt-4 text-center">
+                @switch (true) {
+                    @case (grade >= 90) {
+                        <div class="alert alert-success py-2">
+                            <i class="bi bi-trophy-fill me-2"></i>Excellent
+                        </div>
+                    }
+                    @case (grade >= 80) {
+                        <div class="alert alert-info py-2">
+                            <i class="bi bi-star-fill me-2"></i>Very Good
+                        </div>
+                    }
+                    @case (grade >= 70) {
+                        <div class="alert alert-primary py-2">
+                            <i class="bi bi-check-circle-fill me-2"></i>Good
+                        </div>
+                    }
+                    @case (grade >= 50) {
+                        <div class="alert alert-warning py-2">
+                            <i class="bi bi-emoji-smile me-2"></i>Pass
+                        </div>
+                    }
+                    @case (grade !== null && grade !== undefined && grade < 50) {
+                        <div class="alert alert-danger py-2">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>Fail
+                        </div>
+                    }
+                    @default {
+                        <div class="alert alert-light py-2 text-muted">
+                            Enter a grade to see your result
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+       
+</div>
+ <!-- version 4 avec ngSwitch case default -->
+
+ <!-- <div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+            <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
+                <div class="row justify-content-center g-3">
+             <div class="col-auto">
+                <button class="btn btn-primary" (click)="set(1)">1st grade</button>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-success" (click)="set(2)">2nd grade</button>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-warning" (click)="set(3)">3rd grade</button>
+
+            
+            </div>
+    </div>
+    <div [ngSwitch]="degree" class="mt-4 text-center">
+        <div *ngSwitchCase="1" class="alert alert-primary py-2">
+            Congratulations you have the 1st grade
+        </div>
+        <div *ngSwitchCase="2" class="alert alert-success py-2">
+            Congratulations you have the 2nd grade
+        </div>
+        <div *ngSwitchCase="3" class="alert alert-warning py-2">
+            Congratulations you have the 3rd grade
+        </div>
+        <div *ngSwitchDefault class="alert alert-light py-2 text-muted">
+            No grade selected
+
+        </div>
+    </div> 
+</div> --> 
+ <!-- version 4 avec switch case default -->
+<div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 500px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                <button class="btn btn-primary" (click)="set(1)">
+                    <i class="bi bi-trophy-fill me-2"></i>1st grade
+                </button>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-success" (click)="set(2)">
+                    <i class="bi bi-award-fill me-2"></i>2nd grade
+                </button>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-warning" (click)="set(3)">
+                    <i class="bi bi-star-fill me-2"></i>3rd grade
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            @switch (degree) {
+                @case (1) {
+                    <div class="alert alert-primary py-3">
+                        <i class="bi bi-trophy-fill me-2"></i>
+                        <strong>Congratulations!</strong> You have the 1st grade
+                    </div>
+                }
+                @case (2) {
+                    <div class="alert alert-success py-3">
+                        <i class="bi bi-award-fill me-2"></i>
+                        <strong>Congratulations!</strong> You have the 2nd grade
+                    </div>
+                }
+                @case (3) {
+                    <div class="alert alert-warning py-3">
+                        <i class="bi bi-star-fill me-2"></i>
+                        <strong>Congratulations!</strong> You have the 3rd grade
+                    </div>
+                }
+                @default {
+                    <div class="alert alert-light py-3 text-muted">
+                        <i class="bi bi-info-circle me-2"></i>
+                        No grade selected
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+</div>
+
+          
+            
+                  

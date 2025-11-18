@@ -1,0 +1,49 @@
+// Styles personnalisés pour compléter Bootstrap
+.calculator-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// Animation pour les nouveaux calculs
+.list-group-item {
+  transition: all 0.3s ease;
+  
+  &:first-child {
+    background-color: rgba(25, 135, 84, 0.05);
+    border-left: 4px solid #198754;
+    font-weight: bold;
+  }
+}
+
+// Amélioration visuelle du temps écoulé
+.text-info {
+  font-weight: 600;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .d-md-flex {
+    flex-direction: column;
+    
+    .btn {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+// Amélioration des inputs
+.form-control {
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    border-color: #007bff;
+  }
+}
+
+// Badge personnalisé pour les résultats
+.badge {
+  font-size: 0.9em;
+  padding: 0.5em 0.75em;
+}

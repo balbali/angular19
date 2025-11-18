@@ -1,0 +1,37 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white text-center py-3">
+      <h2 class="card-title mb-0 fw-bold">Tables de Multiplication</h2>
+    </div>
+    <div class="card-body p-4">
+      @for (group of getTableGroups(); track $index) {
+        <div class="table-group mb-4">
+          <div class="row g-3">
+            @for (table of group; track table.number) {
+              <div class="col-12 col-sm-6 col-md-4 col-lg" style="flex: 0 0 20%; max-width: 20%;">
+                <div class="multiplication-card border rounded bg-white">
+                  <!-- En-tête coloré de la table -->
+                  <div class="table-header text-white text-center p-2 rounded-top"
+                       [style.background]="getHeaderColor(table.number)">
+                    <strong class="h5 mb-0">{{ table.number }} x</strong>
+                  </div>
+                  
+                  <!-- Corps de la table -->
+                  <div class="table-body p-2">
+                    @for (row of table.rows; track row.multiplier) {
+                      <div class="table-row text-center py-1">
+                        <span class="multiplication-line">
+                          {{ table.number }} x {{ row.multiplier }} = {{ row.result }}
+                        </span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

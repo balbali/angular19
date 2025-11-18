@@ -1,0 +1,307 @@
+<div class="container-fluid py-4">
+  <div class="row">
+    <!-- Section Liste des Utilisateurs -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+          <h4 class="mb-0">
+            <i class="fas fa-users me-2"></i>
+            Liste des Utilisateurs
+          </h4>
+          <div>
+            <button class="btn btn-info btn-sm me-2" (click)="testAPIConnection()">
+              <i class="fas fa-plug me-1"></i>
+              Tester API
+            </button>
+            <button class="btn btn-light btn-sm" (click)="getUtilisateurs()" [disabled]="isLoading">
+              <i class="fas fa-sync-alt me-1" [class.fa-spin]="isLoading"></i>
+              {{ isLoading ? 'Chargement...' : 'Actualiser' }}
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- Message d'alerte -->
+          @if (message) {
+            <div class="alert alert-dismissible fade show" 
+                 [class]="'alert-' + (messageType === 'error' ? 'danger' : messageType)">
+              <i class="fas me-2" 
+                 [class]="messageType === 'success' ? 'fa-check-circle' : 
+                         messageType === 'error' ? 'fa-exclamation-triangle' : 'fa-info-circle'"></i>
+              {{ message }}
+              <button type="button" class="btn-close" (click)="message = ''"></button>
+            </div>
+          }
+
+          <!-- Tableau des utilisateurs -->
+          <div class="table-responsive">
+            <table class="table table-hover table-striped">
+              <thead class="table-dark">
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Nom Complet</th>
+                  <th scope="col">Téléphone</th>
+                  <th scope="col" class="text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (user of utilisateursListe; track trackByUserId($index, user); let i = $index) {
+                  <tr>
+                    <th scope="row" class="fw-normal">
+                      <i class="fas fa-hashtag text-muted me-1"></i>
+                      {{ user.userId }}
+                    </th>
+                    <td>
+                      <i class="fas fa-envelope text-muted me-2"></i>
+                      {{ user.emailId }}
+                    </td>
+                    <td>
+                      <i class="fas fa-user text-muted me-2"></i>
+                      {{ user.fullName }}
+                    </td>
+                    <td>
+                      <i class="fas fa-phone text-muted me-2"></i>
+                      {{ user.mobileNo }}
+                    </td>
+                    <td class="text-center">
+                      <div class="btn-group btn-group-sm" role="group">
+                        <button class="btn btn-outline-warning" 
+                                (click)="onEdit(user)"
+                                [disabled]="isSubmitting"
+                                title="Modifier cet utilisateur">
+                          <i class="fas fa-edit me-1"></i>
+                          Modifier
+                        </button>
+                        <button class="btn btn-outline-danger" 
+                                (click)="deleteUtilisateur(user.userId)"
+                                [disabled]="isSubmitting"
+                                title="Supprimer cet utilisateur">
+                          <i class="fas fa-trash me-1"></i>
+                          Supprimer
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+                @if (utilisateursListe.length === 0 && !isLoading) {
+                  <tr>
+                    <td colspan="5" class="text-center py-4">
+                      <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                      <p class="text-muted">Aucun utilisateur trouvé</p>
+                      <button class="btn btn-primary btn-sm" (click)="getUtilisateurs()">
+                        <i class="fas fa-sync-alt me-1"></i>
+                        Recharger
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Indicateur de chargement global -->
+          @if (isLoading && utilisateursListe.length === 0) {
+            <div class="text-center py-5">
+              <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
+              <p class="mt-3 text-muted">Chargement des utilisateurs...</p>
+            </div>
+          }
+        </div>
+        <div class="card-footer bg-light d-flex justify-content-between align-items-center">
+          <small class="text-muted">
+            Total: {{ utilisateursListe.length }} utilisateur(s)
+          </small>
+          <!-- Indicateur de chargement léger -->
+          @if (isLoading && utilisateursListe.length > 0) {
+            <small class="text-primary">
+              <i class="fas fa-sync-alt fa-spin me-1"></i>
+              Synchronisation...
+            </small>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Formulaire -->
+    <div class="col-lg-4 mt-4 mt-lg-0">
+      <div class="card shadow-sm border-0">
+        <div class="card-header" [class]="isEditMode ? 'bg-warning text-dark' : 'bg-success text-white'">
+          <h4 class="mb-0">
+            <i class="fas me-2" [class]="isEditMode ? 'fa-edit' : 'fa-user-plus'"></i>
+            {{ isEditMode ? 'Modifier Utilisateur' : 'Nouvel Utilisateur' }}
+          </h4>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSaveUtilisateur()" #userForm="ngForm" novalidate>
+            <!-- ID Utilisateur -->
+            <div class="mb-3">
+              <label class="form-label fw-bold text-primary">
+                <i class="fas fa-id-card me-1"></i>
+                ID Utilisateur <span class="text-danger">*</span>
+              </label>
+              <input type="number" 
+                     class="form-control" 
+                     [(ngModel)]="utilisateurObj.userId" 
+                     name="userId" 
+                     placeholder="Ex: 1001, 1002..."
+                     required
+                     [disabled]="isEditMode || isSubmitting"
+                     [class.bg-light]="isEditMode"
+                     [readonly]="isEditMode">
+              @if (isEditMode) {
+                <div class="form-text text-warning">
+                  <i class="fas fa-info-circle me-1"></i>
+                  L'ID ne peut pas être modifié en mode édition
+                </div>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="fas fa-envelope me-1 text-primary"></i>
+                Adresse Email <span class="text-danger">*</span>
+              </label>
+              <input type="email" 
+                     class="form-control" 
+                     [(ngModel)]="utilisateurObj.emailId" 
+                     name="emailId" 
+                     placeholder="exemple@email.com"
+                     required
+                     email
+                     [disabled]="isSubmitting">
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="fas fa-lock me-1 text-primary"></i>
+                Mot de passe <span class="text-danger">*</span>
+              </label>
+              <input type="password" 
+                     class="form-control" 
+                     [(ngModel)]="utilisateurObj.password" 
+                     name="password" 
+                     placeholder="Saisir le mot de passe"
+                     required
+                     minlength="3"
+                     [disabled]="isSubmitting">
+              <div class="form-text">
+                @if (utilisateurObj.password.length > 0 && utilisateurObj.password.length < 3) {
+                  <span class="text-danger">
+                    <i class="fas fa-exclamation-triangle me-1"></i>
+                    Le mot de passe doit contenir au moins 3 caractères
+                  </span>
+                } @else {
+                  Minimum 3 caractères
+                }
+              </div>
+            </div>
+
+            <!-- Nom Complet -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="fas fa-user me-1 text-primary"></i>
+                Nom Complet <span class="text-danger">*</span>
+              </label>
+              <input type="text" 
+                     class="form-control" 
+                     [(ngModel)]="utilisateurObj.fullName" 
+                     name="fullName" 
+                     placeholder="Prénom et Nom"
+                     required
+                     [disabled]="isSubmitting">
+            </div>
+
+            <!-- Téléphone -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">
+                <i class="fas fa-phone me-1 text-primary"></i>
+                Numéro de Téléphone <span class="text-danger">*</span>
+              </label>
+              <input type="text" 
+                     class="form-control" 
+                     [(ngModel)]="utilisateurObj.mobileNo" 
+                     name="mobileNo" 
+                     placeholder="0123456789"
+                     required
+                     pattern="[0-9]+"
+                     minlength="8"
+                     maxlength="15"
+                     [disabled]="isSubmitting">
+              <div class="form-text">
+                @if (utilisateurObj.mobileNo.length > 0 && utilisateurObj.mobileNo.length < 8) {
+                  <span class="text-danger">
+                    <i class="fas fa-exclamation-triangle me-1"></i>
+                    Minimum 8 chiffres requis
+                  </span>
+                } @else {
+                  Chiffres uniquement, minimum 8
+                }
+              </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="d-grid gap-2">
+              @if (isEditMode) {
+                <div class="row g-2">
+                  <div class="col">
+                    <button type="button" 
+                            class="btn btn-outline-secondary w-100" 
+                            (click)="cancelEdit()"
+                            [disabled]="isSubmitting">
+                      <i class="fas fa-times me-1"></i>
+                      Annuler
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button type="submit" 
+                            class="btn btn-warning w-100"
+                            [disabled]="userForm.invalid || isSubmitting">
+                      @if (isSubmitting) {
+                        <span class="spinner-border spinner-border-sm me-1"></span>
+                        Mise à jour...
+                      } @else {
+                        <i class="fas fa-save me-1"></i>
+                        Mettre à jour
+                      }
+                    </button>
+                  </div>
+                </div>
+              } @else {
+                <button type="submit" 
+                        class="btn btn-success"
+                        [disabled]="userForm.invalid || isSubmitting">
+                  @if (isSubmitting) {
+                    <span class="spinner-border spinner-border-sm me-1"></span>
+                    Création...
+                  } @else {
+                    <i class="fas fa-plus-circle me-1"></i>
+                    Ajouter l'Utilisateur
+                  }
+                </button>
+              }
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Instructions -->
+      <div class="card mt-4 border-0 bg-light">
+        <div class="card-body">
+          <h6 class="card-title">
+            <i class="fas fa-info-circle text-primary me-2"></i>
+            Instructions
+          </h6>
+          <ul class="small text-muted mb-0">
+            <li><strong>ID Utilisateur</strong> : Obligatoire et unique</li>
+            <li><strong>Mot de passe</strong> : Minimum 3 caractères</li>
+            <li><strong>Téléphone</strong> : Chiffres uniquement, minimum 8</li>
+            <li>L'ID ne peut être modifié après création</li>
+            <li><strong>Performance</strong> : Mise à jour instantanée de l'interface</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

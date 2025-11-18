@@ -1,0 +1,143 @@
+/* Card principale */
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-bottom: none;
+}
+
+.card-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Cartes de tables individuelles */
+.table-card {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 2px solid #dee2e6;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+/* En-tête des tables */
+.table-header {
+  margin-bottom: 0.5rem;
+}
+
+.table-number {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  font-weight: 800;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.header-line {
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+/* Lignes de multiplication */
+.table-content {
+  font-family: 'Courier New', monospace;
+}
+
+.table-row {
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+  border-radius: 5px;
+}
+
+.multiplication-line {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #495057;
+  display: inline-block;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.table-row:hover .multiplication-line {
+  color: #667eea;
+  font-weight: 600;
+  transform: scale(1.05);
+}
+
+/* Espacement entre les lignes */
+.table-row:not(:last-child) {
+  margin-bottom: 0.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .table-number {
+    font-size: 1.3rem;
+  }
+  
+  .multiplication-line {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-card {
+    margin-bottom: 1rem;
+  }
+  
+  .table-number {
+    font-size: 1.2rem;
+  }
+  
+  .multiplication-line {
+    font-size: 0.85rem;
+  }
+  
+  .card-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* Animation pour l'apparition */
+.table-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Délai d'animation pour chaque carte */
+.table-card:nth-child(1) { animation-delay: 0.1s; }
+.table-card:nth-child(2) { animation-delay: 0.2s; }
+.table-card:nth-child(3) { animation-delay: 0.3s; }
+.table-card:nth-child(4) { animation-delay: 0.4s; }
+.table-card:nth-child(5) { animation-delay: 0.5s; }

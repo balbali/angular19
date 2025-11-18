@@ -1,0 +1,137 @@
+/* Style général de la card */
+.card {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #007bff, #0056b3) !important;
+  border-bottom: 2px solid #0056b3;
+}
+
+/* Style des cartes de multiplication */
+.multiplication-card {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  height: 100%;
+  border: 1px solid #dee2e6 !important;
+}
+
+.multiplication-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+/* En-têtes colorés des tables */
+.table-header {
+  border-bottom: 2px solid rgba(255,255,255,0.3) !important;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Corps des tables */
+.table-body {
+  background-color: #ffffff;
+  min-height: 280px;
+}
+
+.table-row {
+  border-bottom: 1px solid #f8f9fa;
+  line-height: 1.8;
+  font-family: 'Arial', sans-serif;
+  transition: background-color 0.2s ease;
+}
+
+.table-row:hover {
+  background-color: #f8f9fa;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.multiplication-line {
+  font-size: 0.9rem;
+  color: #495057;
+  font-weight: 400;
+}
+
+/* Espacement entre les groupes de tables */
+.table-group:not(:last-child) {
+  margin-bottom: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .col-lg {
+    flex: 0 0 25% !important;
+    max-width: 25% !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .col-lg {
+    flex: 0 0 33.333% !important;
+    max-width: 33.333% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .col-lg {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+  
+  .table-body {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .col-lg {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+  
+  .table-body {
+    min-height: auto;
+  }
+  
+  .card-body {
+    padding: 1rem !important;
+  }
+}
+
+/* Alignement parfait */
+.multiplication-line {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+}
+
+.table-row {
+  padding: 0.1rem 0;
+}
+
+/* Animation pour l'apparition */
+.multiplication-card {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Délai d'animation pour chaque carte */
+.multiplication-card:nth-child(1) { animation-delay: 0.1s; }
+.multiplication-card:nth-child(2) { animation-delay: 0.2s; }
+.multiplication-card:nth-child(3) { animation-delay: 0.3s; }
+.multiplication-card:nth-child(4) { animation-delay: 0.4s; }
+.multiplication-card:nth-child(5) { animation-delay: 0.5s; }

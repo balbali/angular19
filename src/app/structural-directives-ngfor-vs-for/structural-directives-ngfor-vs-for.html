@@ -1,0 +1,94 @@
+<div class="row text-center">
+    <div class="col-12 m-3">
+        <h1>Exemple of *ngfor vs for</h1>
+        <p>*ngFor is a structural directive that renders a template for each item in a collection.</p>
+        <p>In contrast, a standard for loop is a programming construct that iterates over a collection without directly affecting the DOM structure.</p>
+    </div>
+    <div class="col-12 m-3">
+        <select  class="p-2">
+           <!-- <option *ngFor="let emp of employees" [value]="emp.id">
+               {{emp.empName}} -{{emp.empEmail}}
+           </option> -->
+           @for(emp of employees; track emp){
+            <option [value]="emp.id">
+               {{emp.empName}} -{{emp.empEmail}}
+            </option>
+           }
+         </select>
+    </div>
+    <div class="col-12 m-3">
+        <table class="table table-bordered w-auto mx-auto">
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Employee Email</th>
+            </tr>
+        </thead>
+        <tbody>
+             <!-- <tr *ngFor="let emp of employees; track emp;">
+                <td>{{emp.id}}</td>
+                <td>{{emp.empName}}</td>
+                <td>{{emp.empEmail}}</td>
+            </tr> -->
+            @for(emp of employees; track emp){
+              <tr>
+                <td>{{emp.id}}</td>
+                <td>{{emp.empName}}</td>
+                <td>{{emp.empEmail}}</td>
+              </tr>
+            }
+        </tbody>    
+        </table>
+         
+    </div>
+    <div class="col-4 m-1">
+       <ol style="text-align: left;">
+        <!-- <li *ngFor="let company of companyList">
+          {{company}}
+
+        </li> -->
+        @for(company of companyList; track company;let f=$first; let l=$last; let i=$index){
+          @if(f){
+            <li style="color: green;">{{company}}</li>
+          }
+          @else if(l){
+           <li style="color: red;">{{company}}</li>
+          }@else {
+             <li >{{company}}</li>
+          }
+        
+        }
+        @empty{
+          <li>No companies available</li>
+        }
+       </ol>
+       <ul style="text-align: left;">
+        <!-- <li *ngFor="let company of companyList">
+          {{company}}
+
+        </li> -->
+        @for(company of companyList; track company){
+          <li>
+            {{company}}
+          </li>
+        }
+       </ul> </div>
+<!-- <div class="col-12 m-3 row g-2">
+  <div class="col-auto" *ngFor="let company of companyList">
+    <button class="btn btn-primary w-100">{{company}}</button>
+  </div>
+</div> -->
+<div class="d-flex justify-content-center flex-wrap gap-3 py-4">
+  <!-- <button class="btn btn-primary" *ngFor="let company of companyList">
+    {{company}}
+  </button> -->
+  @for(company of companyList; track company){
+    <button class="btn btn-primary">
+      {{company}}
+    </button>
+  }
+</div>
+   
+</div>
+        

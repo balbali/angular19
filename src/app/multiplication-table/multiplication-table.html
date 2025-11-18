@@ -1,0 +1,119 @@
+<!-- <div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-12">
+
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center py-3">
+          <h2 class="card-title mb-0 fw-bold">
+            <i class="fas fa-times-circle me-2"></i>
+            Tables de Multiplication
+          </h2>
+        </div>
+        <div class="card-body p-4">
+        
+          @for (group of getTableGroups(); track $index) {
+            <div class="row mb-4">
+              @for (table of group; track table.number) {
+                <div class="col">
+                  <div class="table-card p-3 h-100">
+                   
+                    <div class="table-header text-center mb-2">
+                      <h4 class="table-number fw-bold text-dark mb-1">
+                        {{ table.number }} x
+                      </h4>
+                      <div class="header-line mx-auto"></div>
+                    </div>
+                    
+                    
+                    <div class="table-content">
+                      @for (row of table.rows; track row.multiplier) {
+                        <div class="table-row text-center py-1">
+                          <span class="multiplication-line text-dark">
+                            {{ table.number }} x {{ row.multiplier }} = {{ row.result }}
+                          </span>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+              
+           
+              @for (empty of getEmptyColumns(group.length); track $index) {
+                <div class="col">
+                  <div class="table-card p-3 h-100 invisible">
+              
+                    <div class="table-header text-center mb-2">
+                      <h4 class="table-number fw-bold mb-1">0 x</h4>
+                      <div class="header-line mx-auto"></div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <!-- Card Bootstrap avec ombre -->
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center py-3">
+          <h2 class="card-title mb-0 fw-bold">
+            Tables de Multiplication
+          </h2>
+        </div>
+        <div class="card-body p-4">
+          <!-- Groupes de 5 tables par ligne -->
+          @for (group of getTableGroups(); track $index) {
+            <div class="row mb-4">
+              @for (table of group; track table.number) {
+                <div class="col">
+                  <div class="table-card p-3 h-100">
+                    <!-- En-tête de table -->
+                    <div class="table-header text-center mb-2">
+                      <h4 class="table-number fw-bold text-dark mb-1">
+                        {{ table.number }} x
+                      </h4>
+                      <div class="header-line mx-auto"></div>
+                    </div>
+                    
+                    <!-- Lignes de multiplication -->
+                    <div class="table-content">
+                      @for (row of table.rows; track row.multiplier) {
+                        <div class="table-row text-center py-1">
+                          <span class="multiplication-line text-dark">
+                            {{ table.number }} x {{ row.multiplier }} = {{ row.result }}
+                          </span>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+              
+              <!-- Colonnes vides pour compléter la ligne si nécessaire -->
+              @for (empty of getEmptyColumns(group.length); track $index) {
+                <div class="col">
+                  <div class="table-card p-3 h-100 invisible">
+                    <!-- Colonne vide pour maintenir l'alignement -->
+                    <div class="table-header text-center mb-2">
+                      <h4 class="table-number fw-bold mb-1">0 x</h4>
+                      <div class="header-line mx-auto"></div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <br><br>
+</div>

@@ -1,0 +1,51 @@
+<div class="row text-center">
+    <div class="col-12 m-3">
+        <h1>Exemple of *ngIf vs if</h1>
+        <p>*ngIf is a structural directive that conditionally includes a template based on the truthiness of an expression.</p>
+        <p>if is a built-in Angular function that can be used to conditionally render a template based on the truthiness of an expression.</p>
+         <div  class="col-12 m-3">
+           <div (click)="onClick()">
+            <input type="checkbox" class="m-4">Terms and conditions <br><br>
+           </div>
+           <!-- <div *ngIf="isChecked">
+            <button class="btn btn-success m-4" >Submit</button>
+           </div> -->
+           @if(isChecked){
+            <div>
+              <button class="btn btn-success m-4" >Submit</button>
+            </div>
+           }
+           <!-- <div class="m-2" *ngIf="isInputBox">
+            <input type="text" value="Angular Learning"> 
+            
+        </div>-->
+         @if(isInputBox){
+          <div class="m-2">
+            <input type="text" value="Angular Learning"> 
+          </div>
+        }
+        <div class="col-12 m-3">
+            <button class="btn btn-primary m-2" (click)="onShow()">Show</button>
+            <button class="btn btn-danger m-2" (click)="onHide()">Hide</button></div>
+        </div> 
+       
+    </div>
+    <div class="col-12 m-3">
+     <input type="text" [(ngModel)]="input1" class="m-1"> <br>
+    <input type="text" [(ngModel)]="input2" class="m-1">
+    </div>
+    @if(input1 !== input2){
+      <div>
+        <h4>Les deux entrées ne sont pas semblables</h4>
+      </div>
+    }@else if(input1 === input2){
+      <div>
+        <h4>Les deux entrées sont semblables</h4>
+      </div>
+    }   
+    <!-- <div *ngIf="input1 !== input2">
+        <h4>Les deux entrées ne sont pas semblables</h4>
+    </div>
+    <div *ngIf="input1 === input2">
+        <h4>Les deux entrées sont semblables</h4>
+    </div> -->

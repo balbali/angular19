@@ -1,0 +1,31 @@
+<div align="center">
+<h4> One way data binding</h4>
+<div>
+    <p>1- Text Interpolation</p>
+    <p>{{name}} is learning {{topic}}.</p>
+
+</div>
+<div>
+    <p>2- Property Binding</p>
+    <input type="text" name=" " id =" " [value]="topic"><br> <br>
+    <div >
+      <img [src]="imageUrl" alt="logo" style="height: 250px; width: 250px; border: 1px solid black; ">  
+    </div>
+    
+</div>
+<div>
+    <p>3- Event Binding</p>
+    <button (click)="onSave()">Save</button>
+    <select (change)="onChange()">
+        <option value="Angular">Angular</option>
+        <option value="React">React</option>
+        <option value="Vue">Vue</option>
+        <option value="Svelte">Svelte</option>
+        <option value="Ember">Ember</option>
+        <option value="Backbone">Backbone</option>
+    </select>
+</div>
+<h4>Two Way Data Binding</h4>
+<div>
+    <input type="text" [(ngModel)]="topic">  {{topic }}
+</div>

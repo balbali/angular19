@@ -1,0 +1,124 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+          <h2 class="card-title h4 mb-0">Calculateur</h2>
+          <button class="btn btn-sm btn-light" (click)="initializeWithData()">
+            <i class="bi bi-play-fill me-1"></i>Initialiser
+          </button>
+        </div>
+        
+        <div class="card-body">
+          <!-- Inputs -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="number1" class="form-label fw-bold">Premier Nombre</label>
+              <input 
+                type="number" 
+                id="number1" 
+                class="form-control"
+                [value]="number1()"
+                (input)="number1.set($any($event.target).valueAsNumber || 0)">
+            </div>
+            
+            <div class="col-md-6">
+              <label for="number2" class="form-label fw-bold">Deuxième Nombre</label>
+              <input 
+                type="number" 
+                id="number2" 
+                class="form-control"
+                [value]="number2()"
+                (input)="number2.set($any($event.target).valueAsNumber || 0)">
+            </div>
+          </div>
+
+          <!-- Boutons -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="d-grid gap-2 d-md-flex">
+                <button class="btn btn-primary me-md-2 flex-fill" 
+                        (click)="addToHistory(number1(), number2(), result())">
+                  <i class="bi bi-calculator me-2"></i>
+                  Effectuer le Calcul
+                </button>
+                <button class="btn btn-outline-danger flex-fill" 
+                        (click)="resetCalculator()">
+                  <i class="bi bi-arrow-clockwise me-2"></i>
+                  Réinitialiser Tout
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Résultat -->
+          <div class="alert" [class]="getResultAlertClass()">
+            <h5 class="alert-heading">Résultat du Calcul</h5>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h4 mb-0">{{ currentCalculationText() }}</span>
+              <span class="badge" [class]="getResultBadgeClass()">
+                {{ result() }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Statistiques -->
+          <div class="card mt-4">
+            <div class="card-header bg-light">
+              <h6 class="card-title mb-0">Statistiques</h6>
+            </div>
+            <div class="card-body">
+              <div class="row text-center">
+                <div class="col-md-4 mb-3">
+                  <div class="border rounded p-3 bg-light">
+                    <div class="h3 text-primary mb-1">{{ totalCalculations() }}</div>
+                    <small class="text-muted">Calculs Effectués</small>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                  <div class="border rounded p-3 bg-light">
+                    <div class="h3 text-success mb-1">{{ positiveResults() }}</div>
+                    <small class="text-muted">Résultats Positifs</small>
+                  </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                  <div class="border rounded p-3 bg-light">
+                    <!-- UTILISATION DIRECTE DU COMPUTED SANS PIPE -->
+                    <div class="h6 mb-1 text-info" [class.fw-bold]="lastCalculationTimestamp() !== null">
+                      {{ lastCalculationTime() }}
+                    </div>
+                    <small class="text-muted">Dernier Calcul</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historique -->
+          <div class="card mt-4" *ngIf="calculationHistory().length > 0">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+              <h6 class="card-title mb-0">Derniers Calculs</h6>
+              <span class="badge bg-secondary">{{ calculationHistory().length }}</span>
+            </div>
+            <div class="card-body p-0">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center" 
+                    *ngFor="let calc of calculationHistory(); let i = index">
+                  <span class="font-monospace">{{ calc }}</span>
+                  <span class="badge" 
+                        [class.bg-success]="i === 0"
+                        [class.bg-light]="i > 0"
+                        [class.text-dark]="i > 0">
+                    {{ i === 0 ? 'Dernier' : '#' + (i + 1) }}
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

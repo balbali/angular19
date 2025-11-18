@@ -1,0 +1,141 @@
+<!-- <div class="card shadow-sm p-4">
+    <div class="card-body text-center">
+        <h2 class="card-title mb-4">Example of attribute directives</h2>
+        
+        <div class="d-flex justify-content-around align-items-end flex-wrap">
+            <div class="text-center mx-3 mb-4" style="min-height: 120px;">
+                <h5 [ngClass]="textColor" class="mb-3">This is the first example ngClass</h5>
+                <button class="btn btn-success position-relative" style="bottom: 0;" (click)="changeColor('text-success')">
+                    Change to green
+                </button>
+            </div>
+            
+            <div class="text-center mx-3 mb-4" style="min-height: 120px;">
+                <h5 [ngClass]="textColor" class="mb-3">&nbsp;</h5>
+                <button class="btn btn-danger position-relative" style="bottom: 0;" (click)="changeColor('text-danger')">
+                    Change to red
+                </button>
+            </div>
+            
+            <div class="text-center mx-3 mb-4" style="min-height: 120px;">
+                <h5 [ngClass]="textColor" class="mb-3">&nbsp;</h5>
+                <button class="btn btn-warning position-relative" style="bottom: 0;" (click)="changeColor('text-warning')">
+                    Change to warning
+                </button>
+            </div>
+        </div>
+    </div>
+</div> -->
+<div class="text-center">
+    <h1>Examples of Attribute Directive - ngClass</h1>
+ </div>
+<div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 600px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                 <h5 [ngClass]="textColor" class="mb-3 text-center">This is the first example ngClass</h5>
+                <button class="btn btn-success position-relative m-2" style="bottom: 0;" (click)="changeColor('text-success')">Change to green</button>
+                 <button class="btn btn-danger position-relative m-2" style="bottom: 0;" (click)="changeColor('text-danger')">Change to red</button>
+                <button class="btn btn-warning position-relative m-2" style="bottom: 0;" (click)="changeColor('text-warning')">Change to orange</button>
+            </div> <!-- Fermeture manquante -->
+        </div> <!-- Fermeture manquante -->
+    </div> <!-- Fermeture manquante -->
+</div> <!-- Fermeture manquante -->
+<div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 600px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                 <h5 [ngClass]="isTextGreen ? 'text-success' : 'text-danger'" class="mb-3 text-center">This is the seconde example ngClass</h5>
+                 <input type="checkbox" [(ngModel)]="isTextGreen" /> Change color
+                  <br>
+                  {{isTextGreen}}
+                
+            </div> <!-- Fermeture manquante -->
+        </div> <!-- Fermeture manquante -->
+    </div> <!-- Fermeture manquante -->
+</div> <!-- Fermeture manquante -->
+
+<!-- troisième scénario for attributes directives -->
+ <!-- <div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 600px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                 <h5 [ngClass]="textColor" class="mb-3 text-center">This is the first example ngClass</h5>
+                <button class="btn btn-success position-relative m-2" style="bottom: 0;" (click)="changeColor('text-success')">Change to green</button>
+                 <button class="btn btn-danger position-relative m-2" style="bottom: 0;" (click)="changeColor('text-danger')">Change to red</button>
+                <button class="btn btn-warning position-relative m-2" style="bottom: 0;" (click)="changeColor('text-warning')">Change to orange</button>
+            </div> </div> Fermeture manquante -->
+        <!-- </div> Fermeture manquante -->
+    <!-- </div> Fermeture manquante -->
+<!-- </div> Fermeture manquante --> 
+<div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 600px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                 <h5 [ngClass]="userClass" class="mb-3 text-center">This is the third example ngClass</h5>
+                 <input type="text" [(ngModel)]="userClass" /> Change color
+                  <br>
+                  {{userClass}}
+                
+            </div> <!-- Fermeture manquante -->
+        </div> <!-- Fermeture manquante -->
+    </div> <!-- Fermeture manquante -->
+</div> <!-- Fermeture manquante -->
+ <div class="text-center">
+    <h1>Examples of Attribute Directive - ngStyle</h1>
+ </div>
+<div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 600px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                 <h5 [ngStyle]="{'color':ngStyleColor, 'font-weight': 'fw-bold'}" class="mb-3 text-center">This is the first example ngStyle</h5>
+                <button class="btn btn-success position-relative m-2" style="bottom: 0;" (click)="updateColor('green')">Change to green</button>
+                 <button class="btn btn-danger position-relative m-2" style="bottom: 0;" (click)="updateColor('red')">Change to red</button>
+                <button class="btn btn-warning position-relative m-2" style="bottom: 0;" (click)="updateColor('orange')">Change to orange</button>
+            </div> <!-- Fermeture manquante -->
+        </div> <!-- Fermeture manquante -->
+    </div> <!-- Fermeture manquante -->
+</div> <!-- Fermeture manquante -->
+<div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 600px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                 <h5 [ngStyle]="{'color': isTextOrange ? 'orange' : 'blue', 'font-weight': 'fw-bold'}" class="mb-3 text-center">This is the seconde example ngStyle</h5>
+                 <input type="checkbox" [(ngModel)]="isTextOrange" /> Change color
+                  <br>
+                  {{isTextOrange}}
+                
+            </div> <!-- Fermeture manquante -->
+        </div> <!-- Fermeture manquante -->
+    </div> <!-- Fermeture manquante -->
+</div> <!-- Fermeture manquante -->
+
+<!-- troisième scénario for attributes directives -->
+ <!-- <div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 600px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                 <h5 [ngClass]="textColor" class="mb-3 text-center">This is the first example ngClass</h5>
+                <button class="btn btn-success position-relative m-2" style="bottom: 0;" (click)="changeColor('text-success')">Change to green</button>
+                 <button class="btn btn-danger position-relative m-2" style="bottom: 0;" (click)="changeColor('text-danger')">Change to red</button>
+                <button class="btn btn-warning position-relative m-2" style="bottom: 0;" (click)="changeColor('text-warning')">Change to orange</button>
+            </div> </div> Fermeture manquante -->
+        <!-- </div> Fermeture manquante -->
+    <!-- </div> Fermeture manquante -->
+<!-- </div> Fermeture manquante --> 
+<div class="col-12 d-flex flex-column align-items-center justify-content-center min-vh-50 m-4">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 600px;">
+        <div class="row justify-content-center g-3">
+            <div class="col-auto">
+                 <h5 [ngStyle]="customClass" class="mb-3 text-center">This is the third example ngStyle</h5>
+                 
+                  <br>
+
+                
+            </div> <!-- Fermeture manquante -->
+        </div> <!-- Fermeture manquante -->
+    </div> <!-- Fermeture manquante -->
+</div> <!-- Fermeture manquante -->
+
